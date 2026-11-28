@@ -236,6 +236,25 @@ Window Capture does not carry the page's sound. In OBS 28 or newer on Windows, a
 **Application Audio Capture** source and choose the FX Studio window. The sound effects
 only play on Burst.
 
+## Background removal for VTubers (separate project)
+
+FX Studio can only take a camera or a captured window or screen as its input. It cannot use an OBS
+**Game Capture** source, so if your VTuber setup is captured with Game Capture, FX Studio cannot see it
+and has no way to remove its background. For background removal, use this OBS plugin instead:
+
+**OBS Background Removal (Portrait Background Removal / Virtual Green-screen):**
+<https://github.com/royshil/obs-backgroundremoval>
+
+It works inside OBS and uses a neural network to remove the background from portrait video without a
+green screen. Download and usage instructions are on its own page:
+<https://royshil.github.io/obs-backgroundremoval/>. I have not tested it together with FX Studio.
+
+> **WARNING - credit:** all credit for background removal goes to the creators and contributors of
+> the repository above (Roy Shilkrot, "royshil", and everyone who works on it). It is a separate, free,
+> open-source project (GPL-3.0 licensed) and is **not part of FX Studio**. FX Studio is not affiliated
+> with it and does not include, copy or modify its code. Please read its license, and support its
+> creators if you find it useful (their page has sponsor links).
+
 ## Troubleshooting
 
 - **Camera does not start:** close any other program using the webcam (including OBS capturing it directly). Check Windows camera privacy settings.
