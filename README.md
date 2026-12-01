@@ -20,9 +20,25 @@ game-accessibility tools where game companies don't.
 This project was written with the help of an AI (Claude, made by Anthropic). The code was
 only partly tested and not on every computer, browser or camera, so it may contain bugs.
 Use it at your own risk, keep backups of anything important, and read the code if you want
-to know exactly what it does. Your camera video is processed on your own computer and the
-tool does not upload it anywhere. The only download is the face-tracking model, which
-is fetched from the internet the first time you turn on eye tracking.
+to know exactly what it does. See **Privacy** below for what does and does not leave your computer.
+
+## Privacy
+
+- **Your camera video stays on your computer.** FX Studio's own code never sends video, pictures or
+  tracking data anywhere. Chrome's camera permission lets the page see the camera locally; it does not
+  send the video to Google.
+- **Everything works offline except Eye tracking.** With Eye tracking off, FX Studio makes no network requests.
+- **Eye tracking does contact the internet.** When you switch it on, the page downloads the tracking library
+  (from `cdn.jsdelivr.net`) and the face model (from `storage.googleapis.com`, a Google server). That tells those
+  servers your internet address, but not what your camera sees. The tracking library is Google's MediaPipe.
+  According to Google's MediaPipe terms, it processes camera input on the device and does not send that input to
+  Google, but it may contact Google from time to time (for updates) and send usage and performance
+  metrics. I could not confirm exactly what the web version sends, so if this matters to you, leave Eye tracking
+  off or check it yourself (below).
+- **The launcher uses its own Chrome profile.** It is not signed in to a Google account, so your settings in it
+  are not synced. Chrome and its updater can still make their own requests, as they always do.
+- **Check it yourself:** in the FX Studio window press Ctrl+Shift+I (not F12: while the launcher runs, F12 is its
+  quit hotkey), open the **Network** tab, and use the app. You will see every request it makes.
 
 ## Files
 
@@ -188,7 +204,7 @@ scanlines, color, overload text amount.
 ### Eye tracking
 
 Tick **Eye tracking** to follow your eyes automatically. The first time, it downloads a
-face model from the internet, so you need a connection. It tracks one face. If tracking
+face model from the internet (see Privacy above), so you need a connection. It tracks one face. If tracking
 fails or is off, the eye effect uses its manual position and size sliders instead.
 Use **Tracked size** to make the affected area bigger or smaller.
 
